@@ -3,31 +3,55 @@
 class Fraction
 {
 private:
-	int numerator_;
-	int denominator_;
+    int numerator_;
+    int denominator_;
 
 public:
-	Fraction(int numerator, int denominator)
-	{
-		numerator_ = numerator;
-		denominator_ = denominator;
-	}
+    Fraction(int numerator, int denominator)
+    {
+        numerator_ = numerator;
+        denominator_ = denominator;
+    }
 
-	bool check1() 
-	{
-		if (numerator_ == denominator_) return true;
-	}
-	
-	bool operator== (Fraction some_arg) { return check1() == some_arg.check1();  }
-	bool operator!= (Fraction some_arg) { return !(*this == some_arg);			 }
-	bool operator> (Fraction some_arg)  { return check1() > some_arg.check1();   }
-	bool operator< (Fraction some_arg)  { return some_arg > *this;				 }
-	bool operator<= (Fraction some_arg) { return !(*this > some_arg);			 }
-	bool operator>= (Fraction some_arg) { return !(*this < some_arg);			 }
-	
+    double value() const 
+    {
+        return static_cast<double>(numerator_) / denominator_;
+    }
+
+    
+    bool operator==(const Fraction& other) const 
+    {
+        return numerator_ * other.denominator_ == other.numerator_ * denominator_;
+    }
+
+    bool operator!=(const Fraction& other) const 
+    {
+        return !(*this == other);
+    }
+
+    
+    bool operator<(const Fraction& other) const 
+    {
+        return numerator_ * other.denominator_ < other.numerator_ * denominator_;
+    }
+
+    bool operator>(const Fraction& other) const 
+    {
+        return other < *this;
+    }
+
+    bool operator<=(const Fraction& other) const 
+    {
+        return !(other < *this);
+    }
+
+    bool operator>=(const Fraction& other) const 
+    {
+        return !(*this < other);
+    }
 };
 
-int main()
+int main(int argc, char** argv)
 {
 	Fraction f1(4, 3);
 	Fraction f2(6, 11);
@@ -38,5 +62,6 @@ int main()
 	std::cout << "f1" << ((f1 > f2) ? " > " : " not > ") << "f2" << '\n';
 	std::cout << "f1" << ((f1 <= f2) ? " <= " : " not <= ") << "f2" << '\n';
 	std::cout << "f1" << ((f1 >= f2) ? " >= " : " not >= ") << "f2" << '\n';
-	return 0;
+	return EXIT_SUCCESS;
 }
+
